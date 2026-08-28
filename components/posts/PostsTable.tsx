@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { Eye, Pencil } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -8,8 +6,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { buttonVariants } from "@/components/ui/button";
 import { StatusBadge } from "@/components/posts/StatusBadge";
+import { PostRowActions } from "@/components/posts/PostRowActions";
 import type { Article } from "@/lib/schemas/post";
 
 export function PostsTable({
@@ -48,22 +46,7 @@ export function PostsTable({
               <StatusBadge status={article.status} />
             </TableCell>
             <TableCell className="text-right">
-              <div className="flex justify-end gap-1">
-                <Link
-                  href={`/${article.id}`}
-                  aria-label={`View ${article.title}`}
-                  className={buttonVariants({ variant: "ghost", size: "icon" })}
-                >
-                  <Eye />
-                </Link>
-                <Link
-                  href={`/${article.id}/edit`}
-                  aria-label={`Edit ${article.title}`}
-                  className={buttonVariants({ variant: "ghost", size: "icon" })}
-                >
-                  <Pencil />
-                </Link>
-              </div>
+              <PostRowActions article={article} />
             </TableCell>
           </TableRow>
         ))}
